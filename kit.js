@@ -53,10 +53,10 @@ function loop(el,draw){let see=false,id=0;const f=t=>{id=0;draw(still?9:t/1000);
 
 $$('[data-book]').forEach(e=>{const ds=[],d=new Date();for(let i=1;ds.length<5;i++){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+i);if(x.getDay()%6)ds.push(x)}
  const ts=['9:00 AM','10:30 AM','1:00 PM','2:30 PM','4:00 PM','5:30 PM'],f=(d,o)=>d.toLocaleDateString('en-US',o);let a=0,b=1;
- e.innerHTML=`<div class="bkd" role="group" aria-label="Day">${ds.map(d=>`<button>${f(d,{weekday:'short'})}<b>${d.getDate()}</b></button>`).join('')}</div><div class="bkt" role="group" aria-label="Time">${ts.map(t=>`<button>${t}</button>`).join('')}</div><button class="btn">Book this time</button><p aria-live="polite">Times are in your time zone. We confirm by email.</p>`;
+ e.innerHTML=`<div class="bkd" role="group" aria-label="Day">${ds.map(d=>`<button>${f(d,{weekday:'short'})}<b>${d.getDate()}</b></button>`).join('')}</div><button class="btn">See open times</button><p aria-live="polite">Pick a day. Open times show in your own time zone on the next screen.</p>`;
  const m=()=>{$$('.bkd button',e).forEach((x,i)=>x.setAttribute('aria-pressed',i===a));$$('.bkt button',e).forEach((x,i)=>x.setAttribute('aria-pressed',i===b))};
  $$('.bkd button',e).forEach((x,i)=>x.onclick=()=>{a=i;m()});$$('.bkt button',e).forEach((x,i)=>x.onclick=()=>{b=i;m()});m();
- $('.btn',e).onclick=()=>{const tz=(()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone}catch(x){return''}})(),when=`${f(ds[a],{weekday:'long',month:'long',day:'numeric'})} at ${ts[b]}${tz?' ('+tz+')':''}`;location.href=`mailto:omer@intelliforward.com?subject=${encodeURIComponent('Call request: '+when)}&body=${encodeURIComponent('Hi IntelliForward,\n\nI would like a 20-minute call on '+when+'.\n\nName:\nCompany:\nWhat we want to automate:\n')}`;$('p',e).textContent=`Your email app should open with a request for ${when}. If it does not, email omer@intelliforward.com with that time and we will confirm.`}});
+ $('.btn',e).onclick=()=>{const x=ds[a],p=n=>String(n).padStart(2,'0'),dd=`${x.getFullYear()}-${p(x.getMonth()+1)}-${p(x.getDate())}`;window.open(`https://cal.com/intelliforward/intro-call?date=${dd}&month=${dd.slice(0,7)}`,'_blank','noopener');$('p',e).textContent=`Our calendar opened in a new tab on ${f(x,{weekday:'long',month:'long',day:'numeric'})}. Pick any open time there to confirm.`}});
 
 /* Project and service artwork, recoloured per design.
    P dark, G mid dark, L light tint, C accent, W paper, M muted, F faint, B second tint, S accent shade, I ink on accent, font */
