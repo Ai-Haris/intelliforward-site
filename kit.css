@@ -30,3 +30,5 @@ summary::-webkit-details-marker{display:none}
 @media(max-width:480px){.logo{font-size:18px;gap:7px}.logo svg{width:23px}.nav{gap:7px}.nav .btn{padding:0 13px}}
 @media(max-width:374px){.logo{font-size:16px}.nav{gap:5px}.nav .btn{padding:0 11px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.logo img{display:block;height:40px;width:auto}@media(max-width:600px){.logo img{height:26px}}@media(max-width:374px){.logo img{height:22px}}
